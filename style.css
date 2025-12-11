@@ -1,0 +1,766 @@
+/*
+ * ======================================================================
+ * |                       КОНФИГУРАЦИЯ ТЕМЫ                              |
+ * ======================================================================
+ */
+
+/* --- СВЕТЛЫЙ РЕЖИМ: Базовые переменные --- */
+:root {
+    --color-bg-base: #f0f2f5;           /* Мягкий, очень светлый фон */
+    --color-bg-card: #ffffff;           /* Белый фон элементов */
+    --color-text: #2c3e50;              /* Темный текст */
+    --color-accent: #007bff;            /* Классический синий */
+    --color-shadow: rgba(0, 0, 0, 0.08); /* Легкая тень */
+    --color-border: #d9e0e7;            /* Мягкий разделитель */
+    --color-input-bg: #e6ecf2;          /* Фон для полей ввода */
+    --color-success: #28a745;
+}
+
+/* --- ТЕМНЫЙ РЕЖИМ: Переменные --- */
+.dark-mode {
+    --color-bg-base: #121212;           /* Глубокий черный фон */
+    --color-bg-card: #1f1f1f;           /* Темно-серый фон элементов */
+    --color-text: #e0e0e0;              /* Светло-серый текст */
+    --color-accent: #6aa8fc;            /* Более светлый синий акцент */
+    --color-shadow: rgba(0, 0, 0, 0.6); /* Выраженная тень */
+    --color-border: #333333;            /* Темный разделитель */
+    --color-input-bg: #2c2c2c;          /* Темный фон для полей ввода */
+    --color-success: #2ecc71;
+}
+
+/*
+ * ======================================================================
+ * |                        ОБЩИЕ СТИЛИ                                 |
+ * ======================================================================
+ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-bg-base);
+    color: var(--color-text);
+    min-height: 100vh;
+    transition: background-color 0.4s, color 0.4s;
+    padding-top: 70px;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Глобальное правило для адаптивных изображений */
+img {
+    max-width: 100%;
+    height: auto; /* Сохраняет пропорции */
+    display: block;
+}
+
+/* --- ГЛАВНЫЙ КОНТЕНТ (ЦЕНТРИРОВАНИЕ) --- */
+.main-content {
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+/*
+ * ======================================================================
+ * |                          ШАПКА (Header)                            |
+ * ======================================================================
+ */
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 100px;
+    background-color: var(--color-bg-card);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 2px 4px var(--color-shadow);
+    z-index: 100;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+/* Скрываем кнопку-гамбургер по умолчанию на больших экранах */
+.menu-toggle {
+    display: none; 
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-right: 15px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    line-height: 1;
+}
+
+.menu-toggle:hover {
+    background-color: var(--color-border);
+}
+
+.main-nav {
+    display: flex;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: 10px 15px;
+    margin-left: 10px;
+    font-weight: 400;
+    border-radius: 6px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.main-nav a:hover, .main-nav a.active {
+    color: var(--color-bg-card);
+    background-color: var(--color-accent);
+}
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-left: 20px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    background-color: var(--color-border);
+}
+
+/*
+ * ======================================================================
+ * |                     ОБЩИЕ СТИЛИ СТРАНИЦ                             |
+ * ======================================================================
+ */
+
+/* --- Введение и Заголовок --- */
+.intro-section {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+    padding-top: 20px;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 10px;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    color: #6c757d;
+    transition: color 0.4s;
+}
+.dark-mode .intro-text {
+    color: #b0b0b0;
+}
+
+/* --- Стили для Главной страницы (index.html) --- */
+.hero-section {
+    text-align: center;
+    padding: 60px 0;
+    background-color: var(--color-bg-card);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--color-shadow);
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-text);
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--color-accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.info-card {
+    background-color: var(--color-bg-card);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--color-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--color-shadow);
+}
+
+.info-card h3 {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.info-card ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+/* --- Стили для страницы О Нас (about.html) --- */
+.about-section {
+    width: 100%;
+}
+.about-card {
+    background-color: var(--color-bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--color-shadow);
+    margin-top: 20px;
+    border-left: 5px solid var(--color-accent);
+    text-align: left;
+}
+
+.about-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--color-text);
+}
+
+.about-card p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* --- Форма Регистрации (survey.html) --- */
+
+/* Обертка для центрирования и применения тени/фона к форме */
+.form-container-wrapper {
+    max-width: 900px;
+    width: 100%;
+}
+.form-container {
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--color-bg-card);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px var(--color-shadow);
+    transition: background-color 0.4s, box-shadow 0.4s;
+    text-align: center;
+}
+
+.survey-form {
+    display: grid;
+    /* Устанавливаем две колонки: 2 части для полей, 1 часть для картинки */
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.form-fields {
+    grid-column: 1 / 2; /* Поля занимают первую колонку */
+}
+
+.image-upload-container {
+    grid-column: 2 / 3; /* Картинка занимает вторую колонку */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-input-bg);
+}
+
+.upload-title {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.image-preview-area {
+    width: 100%;
+    height: 150px;
+    margin-bottom: 15px;
+    border: 2px dashed var(--color-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--color-bg-base);
+    color: #95a5a6;
+    transition: border-color 0.2s, background-color 0.4s;
+}
+
+.image-preview-area img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-icon {
+    font-size: 2.5rem;
+    margin-top: 5px;
+}
+.preview-text {
+    font-size: 0.9rem;
+}
+
+.custom-upload-button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 10px;
+}
+
+.custom-upload-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Стили для заголовков форм --- */
+.form-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 10px;
+    color: var(--color-text);
+    text-align: center;
+}
+
+/* --- Стили для элементов, которые должны занимать всю ширину Grid-контейнера (.survey-form) --- */
+.survey-form > .form-title, 
+.full-width-btn {
+    grid-column: 1 / -1;
+}
+
+/* Отдельный стиль для заголовка внутри контейнера загрузки, чтобы он не ломал макет */
+.image-upload-container .form-title {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    transition: border-color 0.2s, background-color 0.4s;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--color-accent);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* --- Кнопки (Отправка и Очистка) --- */
+.submit-button, .clear-button {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-button:hover, .clear-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.clear-button {
+    margin-top: 20px;
+    max-width: 700px;
+}
+
+/* --- Стили Контактов (contacts.html) --- */
+.contact-grid {
+    /* ГАРАНТИРУЕМ ТРИ КВАДРАТА В РЯД */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.contact-card {
+    background-color: var(--color-bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px var(--color-shadow);
+    border: 1px solid var(--color-border);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.contact-card h3 {
+    font-size: 1.3rem;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.link-map {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    margin-top: 10px;
+}
+
+/* --- Стили для Яндекс.Карты (Красивое оформление) --- */
+.map-section {
+    width: 100%;
+    margin-top: 50px;
+    padding: 20px;
+    background-color: var(--color-bg-card);
+    border-radius: 10px;
+    box-shadow: 0 8px 30px var(--color-shadow);
+}
+#map {
+    width: 100%;
+    height: 400px;
+    margin-top: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border); 
+}
+
+/* --- Стили для таблицы результатов (results.html) --- */
+.table-responsive {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.form-container table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--color-bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.form-container th, .form-container td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.form-container th {
+    background-color: var(--color-bg-base);
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.dark-mode .form-container th {
+    background-color: #2c2c2c;
+}
+
+.form-container tr:hover {
+    background-color: var(--color-input-bg);
+}
+
+/* СТИЛИ ДЛЯ ОТОБРАЖЕНИЯ КАРТИНКИ В ТАБЛИЦЕ */
+.image-thumbnail-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-input-bg);
+    box-shadow: 0 1px 3px var(--color-shadow);
+}
+
+.result-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/*
+ * ======================================================================
+ * |                     АДАПТИВНОСТЬ (MEDIA QUERIES)                   |
+ * ======================================================================
+ */
+
+/* 1. Планшеты и большие мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+    
+    /* === ШАПКА: Перестройка === */
+    .main-header {
+        height: 70px; 
+        padding: 0 15px;
+    }
+    
+    /* Уменьшение логотипа для планшетов */
+    .logo-text {
+        font-size: 1.3rem; 
+    }
+
+    .header-right {
+        /* Включаем flex для header-right, чтобы кнопки стояли в ряд */
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: auto;
+    }
+    
+    /* Показываем кнопку-гамбургер на мобильных */
+    .menu-toggle {
+        display: block; 
+        margin-right: 8px; /* Небольшой отступ от кнопки темы */
+        order: 2; /* Гамбургер первый */
+        padding: 4px 8px; 
+        font-size: 1.3rem;
+    }
+
+    /* Стили для кнопки переключения темы */
+    .theme-toggle {
+        margin-left: 0; /* Убираем стандартный отступ, чтобы сдвинуть ближе */
+        order: 3; /* Кнопка темы вторая */
+    }
+    
+    /* СКРЫВАЕМ И ДАЛЕЕ ВЫВОДИМ МЕНЮ КАК ВЫПАДАЮЩИЙ СПИСОК */
+    .main-nav {
+        /* Меню по умолчанию скрыто, занимает всю ширину и позиционировано абсолютно */
+        display: none;
+        flex-direction: column;
+        background-color: var(--color-bg-card);
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        padding: 10px 0;
+        box-shadow: 0 4px 8px var(--color-shadow);
+        border-bottom: 1px solid var(--color-border);
+    }
+    
+    .main-nav.active {
+        display: flex; 
+    }
+
+    .main-nav a {
+        margin: 0;
+        padding: 12px 20px;
+        border-radius: 0;
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .main-nav a:last-child {
+        border-bottom: none;
+    }
+    .main-nav a:hover, .main-nav a.active {
+        background-color: var(--color-input-bg);
+        color: var(--color-accent);
+    }
+
+
+    /* === КОНТЕНТ И ТИПОГРАФИКА (Планшеты) === */
+    .main-content {
+        padding: 0 15px;
+        padding-top: 20px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .form-container {
+        padding: 30px;
+    }
+
+    .survey-form {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+    
+    .form-fields,
+    .image-upload-container,
+    .full-width-btn {
+        grid-column: 1 / -1; 
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 15px;
+    }
+
+    .form-container table {
+        font-size: 0.9rem;
+        min-width: 600px;
+    }
+}
+
+/* 2. Вертикальные мобильные устройства (до 500px) */
+@media (max-width: 500px) {
+    
+    /* --- Шапка: дальнейшее уменьшение --- */
+    .logo-text {
+        font-size: 1.15rem; /* Сильно уменьшено для маленьких экранов */
+        line-height: 1.2;
+    }
+    
+    .menu-toggle {
+        font-size: 1.2rem;
+        padding: 3px 6px;
+    }
+    
+    .theme-toggle {
+        font-size: 0.9rem; 
+        padding: 6px 10px;
+    }
+
+    /* --- Контент --- */
+    .main-content {
+        padding: 0 10px;
+    }
+    
+    .form-container {
+        padding: 20px 15px;
+    }
+
+    /* --- Типографика --- */
+    .main-title {
+        font-size: 1.6rem;
+    }
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    /* --- Сетка Контактов: Финальный переход на 1 столбец --- */
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}

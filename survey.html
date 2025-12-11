@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация Колледжа | Приемная Кампания</title>
+    
+    <script>
+        (function() {
+            const storageKey = 'theme-preference-v2';
+            const darkThemeClass = 'dark-mode';
+            if (localStorage.getItem(storageKey) === darkThemeClass) {
+                document.documentElement.classList.add(darkThemeClass);
+                document.body.classList.add(darkThemeClass);
+            }
+        })();
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+<header class="main-header">
+    <a href="index.html" class="logo-text">Высший Колледж "Семей"</a>
+    
+    <div class="header-right">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Главная</a>
+            <a href="about.html" class="nav-item">О Нас</a>
+            <a href="contacts.html" class="nav-item">Контакты</a>
+            <a href="survey.html" class="nav-item active">Регистрация</a>
+            <a href="results.html" class="nav-item">Результаты</a>
+        </nav>
+
+        <button class="menu-toggle">☰</button> 
+        <button id="theme-toggle" title="Переключить тему" class="theme-toggle">
+            ☀️
+        </button>
+    </div>
+</header>
+
+    <main class="main-content">
+        
+        <section class="intro-section">
+            <h1 class="main-title">Регистрация</h1>
+            <p class="intro-text">Пожалуйста, заполните форму, чтобы мы могли связаться с вами
+                <br>и предоставить всю необходимую информацию.</p>
+        </section>
+
+        <div class="form-container-wrapper">
+            <div class="form-container">
+            
+                <form id="college-survey-form" class="survey-form">
+                    
+                    <h3 class="form-title">Ваши данные</h3>
+                    
+                    <div class="form-fields">
+                        <div class="form-group">
+                            <label for="fio">Ф.И.О. полностью</label>
+                            <input type="text" id="fio" placeholder="Иванов Иван Иванович" required 
+                                pattern="[а-яА-ЯёЁa-zA-Z\s\-]+" 
+                                title="Поле должно содержать только буквы, пробелы и дефисы.">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Номер телефона</label>
+                            <input type="tel" id="phone" placeholder="+7 (XXX) XXX-XX-XX" required 
+                                pattern="[0-9\s()+\-]+" 
+                                title="Поле должно содержать только цифры и символы: + ( ) -">
+                        </div>
+                        <div class="form-group">
+                            <label for="exhibition_theme">Тема Выставки</label>
+                            <input type="text" id="exhibition_theme" placeholder="Например: IT и дизайн" required 
+                                pattern="[а-яА-ЯёЁa-zA-Z\s\-]+" 
+                                title="Поле должно содержать только буквы, пробелы и дефисы.">
+                        </div>
+                    </div>
+                    
+                    <div class="image-upload-container">
+                        <h3 class="form-title upload-title">Добавить фото</h3>
+                        
+                        <div id="image-preview" class="image-preview-area">
+                            <span class="preview-text">Предпросмотр изображения</span>
+                            <span class="preview-icon">🖼️</span>
+                        </div>
+                        
+                        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                        <button type="button" id="custom-upload-button" class="custom-upload-button">
+                            Выбрать файл
+                        </button>
+                        <p class="small-text">Размер файла не более 2 МБ.</p>
+                    </div>
+                    
+                    <button type="submit" class="submit-button full-width-btn">Отправить данные</button>
+                </form>
+            
+                <p id="success-message" class="success-message" style="display: none;">
+                    ✅ Спасибо! Ваши данные успешно отправлены. Мы свяжемся с вами в ближайшее время.
+                </p>
+            </div>
+        </div>
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

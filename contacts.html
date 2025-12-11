@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты Колледжа</title>
+    
+    <script>
+        (function() {
+            const storageKey = 'theme-preference-v2';
+            const darkThemeClass = 'dark-mode';
+            if (localStorage.getItem(storageKey) === darkThemeClass) {
+                document.documentElement.classList.add(darkThemeClass);
+                document.body.classList.add(darkThemeClass);
+            }
+        })();
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=YOUR_API_KEY" type="text/javascript"></script>
+    </head>
+<body>
+    
+<header class="main-header">
+    <a href="index.html" class="logo-text">Высший Колледж "Семей"</a>
+    
+    <div class="header-right">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Главная</a>
+            <a href="about.html" class="nav-item">О Нас</a>
+            <a href="contacts.html" class="nav-item active">Контакты</a>
+            <a href="survey.html" class="nav-item">Регистрация</a>
+            <a href="results.html" class="nav-item">Результаты</a>
+        </nav>
+
+        <button class="menu-toggle">☰</button> 
+        <button id="theme-toggle" title="Переключить тему" class="theme-toggle">
+            ☀️
+        </button>
+    </div>
+</header>
+
+    <main class="main-content">
+        
+        <section class="intro-section">
+            <h1 class="main-title">Свяжитесь с нами</h1>
+            <p class="intro-text">Наши специалисты готовы ответить на все ваши вопросы, касающиеся поступления, расписания и обучения.</p>
+        </section>
+
+        <div class="contact-grid">
+            
+            <div class="contact-card">
+                <span class="card-icon">📞</span>
+                <h3>Приемная комиссия</h3>
+                <p>+7 (747) 408-46-56</p>
+                <p>+7 (7222) 31-31-12</p>
+                <p>+7 (702) 852-22-03</p>
+                <p class="small-text">Пн-Пт: 8:00 – 18:00</p>
+            </div>
+
+            <div class="contact-card">
+                <span class="card-icon">✉️</span>
+                <h3>Электронная почта</h3>
+                <p>collegesemey@gmail.com</p>
+                <p class="small-text">Ответ в течение 24 рабочих часов</p>
+            </div>
+
+            <div class="contact-card">
+                <span class="card-icon">📍</span>
+                <h3>Главный Корпус</h3>
+                <p>г. Семей, улица Синицына, 6</p>
+                <p>Колледж имени Дулат Бабатайулы</p>
+                <a href="https://yandex.kz/maps/-/CLs5IZjG" target="_blank" class="link-map">Построить маршрут</a>
+            </div>
+            
+        </div>
+        
+        <section class="map-section">
+            <h2 class="form-title">Наше расположение на карте</h2>
+            <div id="map"></div>
+        </section>
+        
+    </main>
+
+    <script type="text/javascript">
+        // Координаты: Семей, улица Синицына, 6
+        const COLLEGE_COORDS = [50.404015, 80.205784];
+        
+        ymaps.ready(init);
+
+        function init() {
+            var myMap = new ymaps.Map("map", {
+                center: COLLEGE_COORDS, 
+                zoom: 16,
+                controls: ['zoomControl', 'fullscreenControl']
+            }, {
+                searchControlProvider: 'yandex#search'
+            });
+
+            // Добавление метки
+            var myPlacemark = new ymaps.Placemark(COLLEGE_COORDS, {
+                balloonContentHeader: 'Высший Колледж "Семей"',
+                balloonContentBody: 'Улица Синицына, 6',
+                hintContent: 'Колледж имени Дулат Бабатайулы'
+            });
+            
+            myMap.geoObjects.add(myPlacemark);
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

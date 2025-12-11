@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная | Колледж Семей</title>
+    
+    <script>
+        (function() {
+            const storageKey = 'theme-preference-v2';
+            const darkThemeClass = 'dark-mode';
+            if (localStorage.getItem(storageKey) === darkThemeClass) {
+                document.documentElement.classList.add(darkThemeClass);
+                document.body.classList.add(darkThemeClass);
+            }
+        })();
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+<header class="main-header">
+    <a href="index.html" class="logo-text">Высший Колледж "Семей"</a>
+    
+    <div class="header-right">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item active">Главная</a>
+            <a href="about.html" class="nav-item">О Нас</a>
+            <a href="contacts.html" class="nav-item">Контакты</a>
+            <a href="survey.html" class="nav-item">Регистрация</a>
+            <a href="results.html" class="nav-item">Результаты</a>
+        </nav>
+
+        <button class="menu-toggle">☰</button> 
+        <button id="theme-toggle" title="Переключить тему" class="theme-toggle">
+            ☀️
+        </button>
+    </div>
+</header>
+
+    <main class="main-content">
+        
+        <section class="hero-section">
+            <h1 class="hero-title">Высший Колледж "Семей"
+                <br>Имени Дулат Бабатайулы</h1>
+            <p class="hero-subtitle">Казахстан, г. Семей. Ваш путь к профессиональному успеху начинается здесь.</p>
+            <a href="about.html" class="cta-button">Узнать больше о нас</a>
+        </section>
+
+        <section class="info-grid">
+             <div class="info-card">
+                 <h3>🎓 Престижное Образование</h3>
+                 <p>Специализированные программы, соответствующие современным требованиям рынка труда. Мы предлагаем более 7 востребованных специальностей, включая IT, инженерию и финансы.</p>
+             </div>
+             <div class="info-card">
+                 <h3>🤝 Партнерство с ВУЗами</h3>
+                 <p>Возможность продолжить обучение в ведущих университетах Казахстана и СНГ по сокращенным программам. Несколько партнерских соглашений открывают двери для наших выпускников.</p>
+             </div>
+             <div class="info-card">
+                 <h3>💼 Современные Мастерские</h3>
+                 <p>Практическое обучение на базе новейшего оборудования и технологий. Наши лаборатории оснащены для занятий по IT, Дизайнерскому делу, Парихмахерскому и по Правоведению обеспечивая 70% практической подготовки.</p>
+             </div>
+        </section>
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

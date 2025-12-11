@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О Нас | Колледж Семей</title>
+    
+    <script>
+        (function() {
+            const storageKey = 'theme-preference-v2';
+            const darkThemeClass = 'dark-mode';
+            if (localStorage.getItem(storageKey) === darkThemeClass) {
+                document.documentElement.classList.add(darkThemeClass);
+                document.body.classList.add(darkThemeClass);
+            }
+        })();
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+<header class="main-header">
+    <a href="index.html" class="logo-text">Высший Колледж "Семей"</a>
+    
+    <div class="header-right">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item">Главная</a>
+            <a href="about.html" class="nav-item active">О Нас</a>
+            <a href="contacts.html" class="nav-item">Контакты</a>
+            <a href="survey.html" class="nav-item">Регистрация</a>
+            <a href="results.html" class="nav-item">Результаты</a>
+        </nav>
+
+        <button class="menu-toggle">☰</button> 
+        <button id="theme-toggle" title="Переключить тему" class="theme-toggle">
+            ☀️
+        </button>
+    </div>
+</header>
+
+    <main class="main-content">
+        
+        <section class="about-section">
+            <h1 class="main-title">О Высшем Колледже "Семей"
+                <br>Имени Дулат Бабатайулы</h1>
+            <p class="intro-text">Колледж является одним из ведущих образовательных учреждений в регионе, сочетая традиции качества и инновационные подходы к обучению. Наша история насчитывает более 50 лет успешной подготовки кадров для ключевых отраслей экономики.</p>
+
+            <div class="about-card">
+                <h2>📍 Наш Регион</h2>
+                <p><strong>Страна:</strong> Республика Казахстан</p>
+                <p><strong>Город:</strong> Семей, область Абай</p>
+                <p>Наш колледж расположен в исторически и культурно значимом центре Восточного Казахстана. Мы тесно сотрудничаем с региональными предприятиями, обеспечивая нашим выпускникам отличные возможности трудоустройства. С нами ваше будущее строится на прочном фундаменте регионального развития.</p>
+            </div>
+            
+            <div class="about-card">
+                <h2>📜 Миссия и Наследие</h2>
+                <p>Колледж с гордостью носит имя великого казахского поэта и мыслителя <strong>Дулата Бабатайулы</strong>. Наша миссия — подготовить высококвалифицированных, конкурентоспособных специалистов, готовых вносить вклад в развитие экономики и общества Казахстана, руководствуясь принципами чести и знаний.</p>
+                <p>Мы поддерживаем культуру критического мышления, творчества и социальной ответственности среди наших студентов, делая акцент на формировании гражданской позиции.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>📚 Программы и Специальности</h2>
+                <p>Мы предлагаем широкий спектр программ среднего профессионального и технического образования. В числе наших ключевых направлений:</p>
+                <ul>
+                    <li>Программное обеспечение (по видам).</li>
+                    <li>Дизайн Интерьера.</li>
+                    <li>Графический и мультимедийный дизайн.</li>
+                    <li>Дизайн одежды.</li>
+                    <li>Дизайн промышленной продукции.</li>
+                    <li>Правоведение.</li>
+                    <li>Парикмахерское искусство и декоративная косметика.</li>
+                </ul>
+                <p class="small-text">Полный список специальностей и условия приема доступны в разделе "Приемная комиссия" на основном сайте.</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
